@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>Page Title</title>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <link rel='stylesheet' type='text/css' media='screen' href='main.css'>
+    
+</head>
+<body>
+  <!-- Formulário lateral -->
+  <div id="formulario">
+    <h3>Adicionar Móvel</h3>
+    <label for="descricao">Descrição:</label>
+    <input type="text" id="descricao" placeholder="Ex: Escrivaninha">
+    
+    <label for="largura">Largura (m):</label>
+    <input type="number" id="largura" step="0.1" min="0.1" value="1.0">
+    
+    <label for="profundidade">Profundidade (m):</label>
+    <input type="number" id="profundidade" step="0.1" min="0.1" value="1.0">
+    
+    <button onclick="adicionarMovel()">Adicionar</button>
+  </div>
+
+  <!-- Canvas + controles -->
+  <div id="canvas-container">
+    <div id="controls">
+      <label for="scale">Escala (px/m): </label>
+      <input type="range" id="scale" min="5" max="100" step="1" value="30">
+      <span id="scaleValue">30</span>
+    </div>
+    <canvas id="planta"></canvas>
+  </div>
+
+  <!-- Painel JSON -->
+  <div id="json-panel">
+    <label>Dados dos móveis (JSON):</label>
+    <textarea id="jsonData" ></textarea>
+    <button onclick="salvarLocal()">Salvar no LocalStorage</button>
+    <button onclick="carregarLocal()">Carregar do LocalStorage</button>
+  </div>
+</body>
+<script src='main.js'></script>
+</html>
